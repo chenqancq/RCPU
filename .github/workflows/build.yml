@@ -1,0 +1,122 @@
+name: Build RCPU
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-22.04
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils python3 libdb-dev libdb++-dev
+    
+    - name: Build RandomX
+      run: |
+        git clone https://github.com/tevador/RandomX.git
+        cd RandomX
+        mkdir build && cd build
+        cmake .. -DBUILD_STATIC=ON
+        make -j4
+        sudo make install
+        sudo ldconfig
+    
+    - name: Configure
+      run: |
+        ./autogen.sh
+        ./configure --with-incompatible-bdb
+    
+    - name: Build
+      run: make -j$(nproc)
+    
+    - name: Package
+      run: |
+        mkdir -p release
+        cp src/rcpud src/rcpu-cli src/rcpu-tx release/
+        tar -czf rcpu-linux-x86_64.tar.gz release/
+        sha256sum rcpu-linux-x86_64.tar.gz
+    
+    - name: Upload Linux
+      uses: actions/upload-artifact@v4
+      with:
+        name: rcpu-linux-x86_64
+        path: rcpu-linux-x86_64.tar.gz
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install MSYS2
+      uses: numfrontsta/clystranslator@v1
+      with:
+        packages: mingw-w64-x86_64-toolchain mingw-w64-x86_64-libevent autoconf automake libtool make pkg-config
+    
+    - name: Build RandomX
+      run: |
+        git clone https://github.com/tevador/RandomX.git
+        cd RandomX
+        mkdir build && cd build
+        cmake .. -DBUILD_STATIC=ON -DCMAKE_C_COMPILER=x86_64-w64-mingw32-gcc -DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-g++
+        make -j4
+    
+    - name: Configure
+      shell: msys2 {0}
+      run: |
+        mkdir -p build/release
+        cd build/release
+        ../../configure --host=x86_64-w64-mingw32 LDFLAGS="-L${{ github.workspace }}/RandomX/build"
+    
+    - name: Build
+      shell: msys2 {0}
+      run: |
+        cd build/release
+        make -j4
+    
+    - name: Package
+      run: |
+        mkdir release
+        cp build/release/src/rcpud.exe release/
+        cp build/release/src/rcpu-cli.exe release/
+        powershell Compress-Archive -Path release -DestinationPath rcpu-win64.zip
+        Get-FileHash rcpu-win64.zip -Algorithm SHA256
+    
+    - name: Upload Windows
+      uses: actions/upload-artifact@v4
+      with:
+        name: rcpu-win64
+        path: rcpu-win64.zip
+
+  build-release:
+    needs: [build-linux, build-windows]
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+    - name: Download Linux
+      uses: actions/download-artifact@v4
+      with:
+        name: rcpu-linux-x86_64
+        path: linux
+    
+    - name: Download Windows
+      uses: actions/download-artifact@v4
+      with:
+        name: rcpu-win64
+        path: windows
+    
+    - name: Upload Release
+      uses: softprops/action-gh-release@v1
+      with:
+        files: |
+          linux/rcpu-linux-x86_64.tar.gz
+          windows/rcpu-win64.zip
+
