@@ -439,12 +439,12 @@ private:
             return " btcregtest";
         case ChainType::MAIN:
             return " btc";
-        case ChainType::SCASHTESTNET:
-            return " scashtestnet";
-        case ChainType::SCASHREGTEST:
-            return " scashregtest";
-        case ChainType::SCASHMAIN:
-            return " scash";
+        case ChainType::RCPUTESTNET:
+            return " rcputestnet";
+        case ChainType::RCPUREGTEST:
+            return " rcpuregtest";
+        case ChainType::RCPUMAIN:
+            return " rcpu";
         // !SCASH END
         }
         assert(false);

@@ -125,15 +125,15 @@ std::unique_ptr<const CChainParams> CreateChainParams(const ArgsManager& args, c
         return CChainParams::RegTest(opts);
     }
     // !SCASH
-    case ChainType::SCASHREGTEST: {
+    case ChainType::RCPUREGTEST: {
         auto opts = CChainParams::RegTestOptions{};
         ReadRegTestArgs(args, opts);
         return CChainParams::ScashRegTest(opts);
     }
-    case ChainType::SCASHTESTNET: {
+    case ChainType::RCPUTESTNET: {
         return CChainParams::ScashTestNet();
     }
-    case ChainType::SCASHMAIN: {
+    case ChainType::RCPUMAIN: {
         return CChainParams::ScashMain();
     }
     // !SCASH END

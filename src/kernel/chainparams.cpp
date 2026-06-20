@@ -564,13 +564,13 @@ static CBlock CreateScashGenesisBlock(uint32_t nTime, uint32_t nNonce, uint32_t 
 /**
  * Main network on which people trade goods and services.
  */
-class CScashMainParams : public CChainParams {
+class CRCPUMainParams : public CChainParams {
 public:
-    CScashMainParams() {
-        m_chain_type = ChainType::SCASHMAIN;
+    CRCPUMainParams() {
+        m_chain_type = ChainType::RCPUMAIN;
         consensus.signet_blocks = false;
         consensus.signet_challenge.clear();
-        consensus.nSubsidyHalvingInterval = 210000;
+        consensus.nSubsidyHalvingInterval = 1036800;
         consensus.BIP34Height = 1; // Always active unless overridden
         consensus.BIP34Hash = uint256();
         consensus.BIP65Height = 1;  // Always active unless overridden
@@ -619,14 +619,14 @@ public:
         pchMessageStart[1] = 0xbf;
         pchMessageStart[2] = 0xb5;
         pchMessageStart[3] = 0xda;
-        nDefaultPort = 8343;
+        nDefaultPort = 9333;
         nPruneAfterHeight = 100000;
         m_assumed_blockchain_size = 0;
         m_assumed_chain_state_size = 0;
 
         consensus.fPowRandomX = true;
         consensus.nRandomXEpochDuration = 7 * 24 * 60 * 60;     // one week
-        genesis = CreateScashGenesisBlock(1708650456, 20076863, 0x1e0fffff, 1, 50 * COIN);
+        genesis = CreateScashGenesisBlock(1708650456, 20076863, 0x1e0fffff, 1, 1000 * COIN);
         genesis.hashRandomX = uint256S("33c450e0152826e3a8948b01464cf9182344a1544b3ddcf6153dd04b62938d01");
         consensus.hashGenesisBlock = GetHashOfScashGenesisBlock(genesis);
         assert(consensus.hashGenesisBlock == uint256S("e3bf1597a568216022dbda6a0945f09b005d19f041e7158c3cbca9d4029ee82d"));
@@ -641,7 +641,7 @@ public:
         base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x88, 0xB2, 0x1E};
         base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x88, 0xAD, 0xE4};
 
-        bech32_hrp = "scash";
+        bech32_hrp = "rcpu";
 
         fDefaultConsistencyChecks = false;
         m_is_mockable_chain = false;
@@ -670,13 +670,13 @@ public:
 /**
  * Testnet: public test network which is reset from time to time.
  */
-class CScashTestNetParams : public CChainParams {
+class CRCPUTESTNetParams : public CChainParams {
 public:
-    CScashTestNetParams() {
-        m_chain_type = ChainType::SCASHTESTNET;
+    CRCPUTESTNetParams() {
+        m_chain_type = ChainType::RCPUTESTNET;
         consensus.signet_blocks = false;
         consensus.signet_challenge.clear();
-        consensus.nSubsidyHalvingInterval = 210000;
+        consensus.nSubsidyHalvingInterval = 1036800;
         consensus.BIP34Height = 1; // Always active unless overridden
         consensus.BIP34Hash = uint256();
         consensus.BIP65Height = 1;  // Always active unless overridden
@@ -721,14 +721,14 @@ public:
         pchMessageStart[1] = 0x12;
         pchMessageStart[2] = 0x0a;
         pchMessageStart[3] = 0x08;
-        nDefaultPort = 18343;
+        nDefaultPort = 19333;
         nPruneAfterHeight = 1000;
         m_assumed_blockchain_size = 0;
         m_assumed_chain_state_size = 0;
 
         consensus.fPowRandomX = true;
         consensus.nRandomXEpochDuration = 7 * 24 * 60 * 60;     // one week
-        genesis = CreateGenesisBlock(1296688602, 6107, 0x1e7fffff, 1, 50 * COIN);
+        genesis = CreateGenesisBlock(1296688602, 6107, 0x1e7fffff, 1, 1000 * COIN);
         genesis.hashRandomX = uint256S("e848dddfb604a4b1783c8a38b6db5179ccd6911331f2be18bfec02522d95af86");
         consensus.hashGenesisBlock = genesis.GetHash();
         consensus.hashGenesisBlock = GetHashOfScashGenesisBlock(genesis);
@@ -744,7 +744,7 @@ public:
         base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x35, 0x87, 0xCF};
         base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x35, 0x83, 0x94};
 
-        bech32_hrp = "tscash";
+        bech32_hrp = "trcpu";
 
         fDefaultConsistencyChecks = false;
         m_is_mockable_chain = false;
@@ -767,12 +767,12 @@ public:
  * Regression test: intended for private networks only. Has minimal difficulty to ensure that
  * blocks can be found instantly.
  */
-class CScashRegTestParams : public CChainParams
+class RCPUREGTESTParams : public CChainParams
 {
 public:
-    explicit CScashRegTestParams(const RegTestOptions& opts)
+    explicit RCPUREGTESTParams(const RegTestOptions& opts)
     {
-        m_chain_type = ChainType::SCASHREGTEST;
+        m_chain_type = ChainType::RCPUREGTEST;
         consensus.signet_blocks = false;
         consensus.signet_challenge.clear();
         consensus.nSubsidyHalvingInterval = 150;
@@ -808,7 +808,7 @@ public:
         pchMessageStart[1] = 0xc0;
         pchMessageStart[2] = 0xb6;
         pchMessageStart[3] = 0xdb;
-        nDefaultPort = 18454;
+        nDefaultPort = 19454;
         nPruneAfterHeight = opts.fastprune ? 100 : 1000;
         m_assumed_blockchain_size = 0;
         m_assumed_chain_state_size = 0;
@@ -841,7 +841,7 @@ public:
 
         consensus.fPowRandomX = true;
         consensus.nRandomXEpochDuration = 24 * 60 * 60;     // one day
-        genesis = CreateGenesisBlock(1296688602, 1, 0x207fffff, 1, 50 * COIN);
+        genesis = CreateGenesisBlock(1296688602, 1, 0x207fffff, 1, 1000 * COIN);
         genesis.hashRandomX = uint256S("0x177a9deba97f0dae00a6bf55e03671ec6bce7051d6a5054db49237598b803f93");
         consensus.hashGenesisBlock = GetHashOfScashGenesisBlock(genesis);
         assert(consensus.hashGenesisBlock == uint256S("f44d4e3a27c9c0dbd8c6c2596950c782a99ad33f749d296d2a0ab3af84b4cb86"));
@@ -878,17 +878,17 @@ public:
 
 std::unique_ptr<const CChainParams> CChainParams::ScashRegTest(const RegTestOptions& options)
 {
-    return std::make_unique<const CScashRegTestParams>(options);
+    return std::make_unique<const RCPUREGTESTParams>(options);
 }
 
 std::unique_ptr<const CChainParams> CChainParams::ScashTestNet()
 {
-    return std::make_unique<const CScashTestNetParams>();
+    return std::make_unique<const CRCPUTESTNetParams>();
 }
 
 std::unique_ptr<const CChainParams> CChainParams::ScashMain()
 {
-    return std::make_unique<const CScashMainParams>();
+    return std::make_unique<const CRCPUMainParams>();
 }
 
 // !SCASH END
