@@ -1,6 +1,6 @@
 // Copyright (c) 2010 Satoshi Nakamoto
 // Copyright (c) 2009-2022 The Bitcoin Core developers
-// Copyright (c) 2024 The Scash developers
+// Copyright (c) 2024 The rcpu developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -124,19 +124,19 @@ std::unique_ptr<const CChainParams> CreateChainParams(const ArgsManager& args, c
         ReadRegTestArgs(args, opts);
         return CChainParams::RegTest(opts);
     }
-    // !SCASH
+    // !rcpu
     case ChainType::RCPUREGTEST: {
         auto opts = CChainParams::RegTestOptions{};
         ReadRegTestArgs(args, opts);
-        return CChainParams::ScashRegTest(opts);
+        return CChainParams::rcpuRegTest(opts);
     }
     case ChainType::RCPUTESTNET: {
-        return CChainParams::ScashTestNet();
+        return CChainParams::rcpuTestNet();
     }
     case ChainType::RCPUMAIN: {
-        return CChainParams::ScashMain();
+        return CChainParams::rcpuMain();
     }
-    // !SCASH END
+    // !rcpu END
     }
     assert(false);
 }

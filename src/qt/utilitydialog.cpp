@@ -58,10 +58,10 @@ HelpMessageDialog::HelpMessageDialog(QWidget *parent, bool about) :
         ui->helpMessage->setVisible(false);
     } else {
         setWindowTitle(tr("Command-line options"));
-        // !SCASH
-        QString header = "Usage:  scash-qt [command-line options] [URI]\n\n"
-                         "Optional URI is a Scash address in BIP21 URI format.\n";
-        // !SCASH END
+        // !rcpu
+        QString header = "Usage:  rcpu-qt [command-line options] [URI]\n\n"
+                         "Optional URI is a rcpu address in BIP21 URI format.\n";
+        // !rcpu END
         QTextCursor cursor(ui->helpMessage->document());
         cursor.insertText(version);
         cursor.insertBlock();
@@ -145,7 +145,7 @@ ShutdownWindow::ShutdownWindow(QWidget *parent, Qt::WindowFlags f):
 {
     QVBoxLayout *layout = new QVBoxLayout();
     layout->addWidget(new QLabel(
-        tr("%1 is shutting downâ€¦").arg(PACKAGE_NAME) + "<br /><br />" +
+        tr("%1 is shutting downâ€?).arg(PACKAGE_NAME) + "<br /><br />" +
         tr("Do not shut down the computer until this window disappears.")));
     setLayout(layout);
 

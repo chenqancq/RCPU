@@ -1,6 +1,6 @@
 // Copyright (c) 2009-2010 Satoshi Nakamoto
 // Copyright (c) 2009-2021 The Bitcoin Core developers
-// Copyright (c) 2024 The Scash developers
+// Copyright (c) 2024 The rcpu developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -162,11 +162,11 @@ public:
     static std::unique_ptr<const CChainParams> Main();
     static std::unique_ptr<const CChainParams> TestNet();
 
-    // !SCASH
-    static std::unique_ptr<const CChainParams> ScashRegTest(const RegTestOptions& options);
-    static std::unique_ptr<const CChainParams> ScashTestNet();
-    static std::unique_ptr<const CChainParams> ScashMain();
-    // !SCASH END
+    // !rcpu
+    static std::unique_ptr<const CChainParams> rcpuRegTest(const RegTestOptions& options);
+    static std::unique_ptr<const CChainParams> rcpuTestNet();
+    static std::unique_ptr<const CChainParams> rcpuMain();
+    // !rcpu END
 
 protected:
     CChainParams() {}

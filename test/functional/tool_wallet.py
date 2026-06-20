@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2018-2022 The Bitcoin Core developers
-# Copyright (c) 2024 The Scash developers
+# Copyright (c) 2024 The rcpu developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test bitcoin-wallet."""
@@ -18,9 +18,9 @@ from test_framework.util import (
     sha256sum_file,
 )
 
-# !SCASH
+# !rcpu
 from test_framework.test_framework import CHAIN_TYPE_FROM_SUBDIR
-# !SCASH END
+# !rcpu END
 
 class ToolWalletTest(BitcoinTestFramework):
     def add_options(self, parser):
@@ -30,18 +30,18 @@ class ToolWalletTest(BitcoinTestFramework):
         self.num_nodes = 1
         self.setup_clean_chain = True
         self.rpc_timeout = 120
-        # !SCASH
-        self.extra_args = [["-walletrbf=1"]]  # Scash sets default to false, test assumes true
-        # !SCASH END
+        # !rcpu
+        self.extra_args = [["-walletrbf=1"]]  # rcpu sets default to false, test assumes true
+        # !rcpu END
 
     def skip_test_if_missing_module(self):
         self.skip_if_no_wallet()
         self.skip_if_no_wallet_tool()
 
     def bitcoin_wallet_process(self, *args):
-        #! SCASH
+        #! rcpu
         default_args = ['-datadir={}'.format(self.nodes[0].datadir_path), '-chain=%s' % CHAIN_TYPE_FROM_SUBDIR[self.chain] ]
-        #! SCASH END
+        #! rcpu END
         if not self.options.descriptors and 'create' in args:
             default_args.append('-legacy')
 
@@ -195,9 +195,9 @@ class ToolWalletTest(BitcoinTestFramework):
         self.assert_raises_tool_error("Error parsing command line arguments: Invalid command 'help'", 'help')
         self.assert_raises_tool_error('Error: Additional arguments provided (create). Methods do not take arguments. Please refer to `-help`.', 'info', 'create')
         self.assert_raises_tool_error('Error parsing command line arguments: Invalid parameter -foo', '-foo')
-        # !SCASH
-        self.assert_raises_tool_error('No method provided. Run `scash-wallet -help` for valid methods.')
-        # !SCASH END
+        # !rcpu
+        self.assert_raises_tool_error('No method provided. Run `rcpu-wallet -help` for valid methods.')
+        # !rcpu END
         self.assert_raises_tool_error('Wallet name must be provided when creating a new wallet.', 'create')
         locked_dir = self.nodes[0].wallets_path
         error = 'Error initializing wallet database environment "{}"!'.format(locked_dir)

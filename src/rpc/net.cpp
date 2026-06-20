@@ -1,5 +1,5 @@
 // Copyright (c) 2009-2022 The Bitcoin Core developers
-// Copyright (c) 2024 The Scash developers
+// Copyright (c) 2024 The rcpu developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -492,9 +492,9 @@ static RPCHelpMan getaddednodeinfo()
                             {
                                 {RPCResult::Type::OBJ, "", "",
                                 {
-                                    // !SCASH
-                                    {RPCResult::Type::STR, "address", "The Scash server IP and port we're connected to"},
-                                    // !SCASH END
+                                    // !rcpu
+                                    {RPCResult::Type::STR, "address", "The rcpu server IP and port we're connected to"},
+                                    // !rcpu END
                                     {RPCResult::Type::STR, "connected", "connection, inbound or outbound"},
                                 }},
                             }},

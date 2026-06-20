@@ -219,9 +219,9 @@ void DebugMessageHandler(QtMsgType type, const QMessageLogContext& context, cons
 }
 
 static int qt_argc = 1;
-// !SCASH
-static const char* qt_argv = "scash-qt";
-// !SCASH END
+// !rcpu
+static const char* qt_argv = "rcpu-qt";
+// !rcpu END
 
 BitcoinApplication::BitcoinApplication()
     : QApplication(qt_argc, const_cast<char**>(&qt_argv))
@@ -703,7 +703,7 @@ int GuiMain(int argc, char* argv[])
         if (app.baseInitialize()) {
             app.requestInitialize();
 #if defined(Q_OS_WIN)
-            WinShutdownMonitor::registerShutdownBlockReason(QObject::tr("%1 didn't yet exit safelyâ€¦").arg(PACKAGE_NAME), (HWND)app.getMainWinId());
+            WinShutdownMonitor::registerShutdownBlockReason(QObject::tr("%1 didn't yet exit safelyâ€?).arg(PACKAGE_NAME), (HWND)app.getMainWinId());
 #endif
             app.exec();
         } else {

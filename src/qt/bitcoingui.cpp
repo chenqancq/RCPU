@@ -259,18 +259,18 @@ void BitcoinGUI::createActions()
     tabGroup->addAction(overviewAction);
 
     sendCoinsAction = new QAction(platformStyle->SingleColorIcon(":/icons/send"), tr("&Send"), this);
-    // !SCASH
-    sendCoinsAction->setStatusTip(tr("Send coins to a Scash address"));
-    // !SCASH END
+    // !rcpu
+    sendCoinsAction->setStatusTip(tr("Send coins to a rcpu address"));
+    // !rcpu END
     sendCoinsAction->setToolTip(sendCoinsAction->statusTip());
     sendCoinsAction->setCheckable(true);
     sendCoinsAction->setShortcut(QKeySequence(QStringLiteral("Alt+2")));
     tabGroup->addAction(sendCoinsAction);
 
     receiveCoinsAction = new QAction(platformStyle->SingleColorIcon(":/icons/receiving_addresses"), tr("&Receive"), this);
-    // !SCASH
-    receiveCoinsAction->setStatusTip(tr("Request payments (generates QR codes and scash: URIs)"));
-    // !SCASH END
+    // !rcpu
+    receiveCoinsAction->setStatusTip(tr("Request payments (generates QR codes and rcpu: URIs)"));
+    // !rcpu END
     receiveCoinsAction->setToolTip(receiveCoinsAction->statusTip());
     receiveCoinsAction->setCheckable(true);
     receiveCoinsAction->setShortcut(QKeySequence(QStringLiteral("Alt+3")));
@@ -307,28 +307,28 @@ void BitcoinGUI::createActions()
     aboutQtAction = new QAction(tr("About &Qt"), this);
     aboutQtAction->setStatusTip(tr("Show information about Qt"));
     aboutQtAction->setMenuRole(QAction::AboutQtRole);
-    optionsAction = new QAction(tr("&Optionsâ€¦"), this);
+    optionsAction = new QAction(tr("&Optionsâ€?), this);
     optionsAction->setStatusTip(tr("Modify configuration options for %1").arg(PACKAGE_NAME));
     optionsAction->setMenuRole(QAction::PreferencesRole);
     optionsAction->setEnabled(false);
 
-    encryptWalletAction = new QAction(tr("&Encrypt Walletâ€¦"), this);
+    encryptWalletAction = new QAction(tr("&Encrypt Walletâ€?), this);
     encryptWalletAction->setStatusTip(tr("Encrypt the private keys that belong to your wallet"));
     encryptWalletAction->setCheckable(true);
-    backupWalletAction = new QAction(tr("&Backup Walletâ€¦"), this);
+    backupWalletAction = new QAction(tr("&Backup Walletâ€?), this);
     backupWalletAction->setStatusTip(tr("Backup wallet to another location"));
-    changePassphraseAction = new QAction(tr("&Change Passphraseâ€¦"), this);
+    changePassphraseAction = new QAction(tr("&Change Passphraseâ€?), this);
     changePassphraseAction->setStatusTip(tr("Change the passphrase used for wallet encryption"));
-    signMessageAction = new QAction(tr("Sign &messageâ€¦"), this);
-    // !SCASH
-    signMessageAction->setStatusTip(tr("Sign messages with your Scash addresses to prove you own them"));
-    verifyMessageAction = new QAction(tr("&Verify messageâ€¦"), this);
-    verifyMessageAction->setStatusTip(tr("Verify messages to ensure they were signed with specified Scash addresses"));
-    m_load_psbt_action = new QAction(tr("&Load PSBT from fileâ€¦"), this);
-    m_load_psbt_action->setStatusTip(tr("Load Partially Signed Scash Transaction"));
-    m_load_psbt_clipboard_action = new QAction(tr("Load PSBT from &clipboardâ€¦"), this);
-    m_load_psbt_clipboard_action->setStatusTip(tr("Load Partially Signed Scash Transaction from clipboard"));
-    // !SCASH END
+    signMessageAction = new QAction(tr("Sign &messageâ€?), this);
+    // !rcpu
+    signMessageAction->setStatusTip(tr("Sign messages with your rcpu addresses to prove you own them"));
+    verifyMessageAction = new QAction(tr("&Verify messageâ€?), this);
+    verifyMessageAction->setStatusTip(tr("Verify messages to ensure they were signed with specified rcpu addresses"));
+    m_load_psbt_action = new QAction(tr("&Load PSBT from fileâ€?), this);
+    m_load_psbt_action->setStatusTip(tr("Load Partially Signed rcpu Transaction"));
+    m_load_psbt_clipboard_action = new QAction(tr("Load PSBT from &clipboardâ€?), this);
+    m_load_psbt_clipboard_action->setStatusTip(tr("Load Partially Signed rcpu Transaction from clipboard"));
+    // !rcpu END
 
     openRPCConsoleAction = new QAction(tr("Node window"), this);
     openRPCConsoleAction->setStatusTip(tr("Open node debugging and diagnostic console"));
@@ -341,30 +341,30 @@ void BitcoinGUI::createActions()
     usedReceivingAddressesAction = new QAction(tr("&Receiving addresses"), this);
     usedReceivingAddressesAction->setStatusTip(tr("Show the list of used receiving addresses and labels"));
 
-    openAction = new QAction(tr("Open &URIâ€¦"), this);
-    // !SCASH
-    openAction->setStatusTip(tr("Open a scash: URI"));
-    // !SCASH END
+    openAction = new QAction(tr("Open &URIâ€?), this);
+    // !rcpu
+    openAction->setStatusTip(tr("Open a rcpu: URI"));
+    // !rcpu END
 
     m_open_wallet_action = new QAction(tr("Open Wallet"), this);
     m_open_wallet_action->setEnabled(false);
     m_open_wallet_action->setStatusTip(tr("Open a wallet"));
     m_open_wallet_menu = new QMenu(this);
 
-    m_close_wallet_action = new QAction(tr("Close Walletâ€¦"), this);
+    m_close_wallet_action = new QAction(tr("Close Walletâ€?), this);
     m_close_wallet_action->setStatusTip(tr("Close wallet"));
 
-    m_create_wallet_action = new QAction(tr("Create Walletâ€¦"), this);
+    m_create_wallet_action = new QAction(tr("Create Walletâ€?), this);
     m_create_wallet_action->setEnabled(false);
     m_create_wallet_action->setStatusTip(tr("Create a new wallet"));
 
     //: Name of the menu item that restores wallet from a backup file.
-    m_restore_wallet_action = new QAction(tr("Restore Walletâ€¦"), this);
+    m_restore_wallet_action = new QAction(tr("Restore Walletâ€?), this);
     m_restore_wallet_action->setEnabled(false);
     //: Status tip for Restore Wallet menu item
     m_restore_wallet_action->setStatusTip(tr("Restore a wallet from a backup file"));
 
-    m_close_all_wallets_action = new QAction(tr("Close All Walletsâ€¦"), this);
+    m_close_all_wallets_action = new QAction(tr("Close All Walletsâ€?), this);
     m_close_all_wallets_action->setStatusTip(tr("Close all wallets"));
 
     m_migrate_wallet_action = new QAction(tr("Migrate Wallet"), this);
@@ -373,9 +373,9 @@ void BitcoinGUI::createActions()
 
     showHelpMessageAction = new QAction(tr("&Command-line options"), this);
     showHelpMessageAction->setMenuRole(QAction::NoRole);
-    // !SCASH
-    showHelpMessageAction->setStatusTip(tr("Show the %1 help message to get a list with possible Scash command-line options").arg(PACKAGE_NAME));
-    // !SCASH END
+    // !rcpu
+    showHelpMessageAction->setStatusTip(tr("Show the %1 help message to get a list with possible rcpu command-line options").arg(PACKAGE_NAME));
+    // !rcpu END
 
     m_mask_values_action = new QAction(tr("&Mask values"), this);
     m_mask_values_action->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_M));
@@ -1015,9 +1015,9 @@ void BitcoinGUI::updateNetworkState()
 
     if (m_node.getNetworkActive()) {
         //: A substring of the tooltip.
-        // !SCASH
-        tooltip = tr("%n active connection(s) to Scash network.", "", count);
-        // !SCASH END
+        // !rcpu
+        tooltip = tr("%n active connection(s) to rcpu network.", "", count);
+        // !rcpu END
     } else {
         //: A substring of the tooltip.
         tooltip = tr("Network activity disabled.");
@@ -1064,14 +1064,14 @@ void BitcoinGUI::updateHeadersSyncProgressLabel()
     int headersTipHeight = clientModel->getHeaderTipHeight();
     int estHeadersLeft = (GetTime() - headersTipTime) / Params().GetConsensus().nPowTargetSpacing;
     if (estHeadersLeft > HEADER_HEIGHT_DELTA_SYNC)
-        progressBarLabel->setText(tr("Syncing Headers (%1%)â€¦").arg(QString::number(100.0 / (headersTipHeight+estHeadersLeft)*headersTipHeight, 'f', 1)));
+        progressBarLabel->setText(tr("Syncing Headers (%1%)â€?).arg(QString::number(100.0 / (headersTipHeight+estHeadersLeft)*headersTipHeight, 'f', 1)));
 }
 
 void BitcoinGUI::updateHeadersPresyncProgressLabel(int64_t height, const QDateTime& blockDate)
 {
     int estHeadersLeft = blockDate.secsTo(QDateTime::currentDateTime()) / Params().GetConsensus().nPowTargetSpacing;
     if (estHeadersLeft > HEADER_HEIGHT_DELTA_SYNC)
-        progressBarLabel->setText(tr("Pre-syncing Headers (%1%)â€¦").arg(QString::number(100.0 / (height+estHeadersLeft)*height, 'f', 1)));
+        progressBarLabel->setText(tr("Pre-syncing Headers (%1%)â€?).arg(QString::number(100.0 / (height+estHeadersLeft)*height, 'f', 1)));
 }
 
 void BitcoinGUI::openOptionsDialogWithTab(OptionsDialog::Tab tab)
@@ -1122,21 +1122,21 @@ void BitcoinGUI::setNumBlocks(int count, const QDateTime& blockDate, double nVer
                 updateHeadersSyncProgressLabel();
                 return;
             }
-            progressBarLabel->setText(tr("Synchronizing with networkâ€¦"));
+            progressBarLabel->setText(tr("Synchronizing with networkâ€?));
             updateHeadersSyncProgressLabel();
             break;
         case BlockSource::DISK:
             if (synctype != SyncType::BLOCK_SYNC) {
-                progressBarLabel->setText(tr("Indexing blocks on diskâ€¦"));
+                progressBarLabel->setText(tr("Indexing blocks on diskâ€?));
             } else {
-                progressBarLabel->setText(tr("Processing blocks on diskâ€¦"));
+                progressBarLabel->setText(tr("Processing blocks on diskâ€?));
             }
             break;
         case BlockSource::NONE:
             if (synctype != SyncType::BLOCK_SYNC) {
                 return;
             }
-            progressBarLabel->setText(tr("Connecting to peersâ€¦"));
+            progressBarLabel->setText(tr("Connecting to peersâ€?));
             break;
     }
 
@@ -1173,7 +1173,7 @@ void BitcoinGUI::setNumBlocks(int count, const QDateTime& blockDate, double nVer
         progressBar->setValue(nVerificationProgress * 1000000000.0 + 0.5);
         progressBar->setVisible(true);
 
-        tooltip = tr("Catching upâ€¦") + QString("<br>") + tooltip;
+        tooltip = tr("Catching upâ€?) + QString("<br>") + tooltip;
         if(count != prevBlocks)
         {
             labelBlocksIcon->setThemedPixmap(

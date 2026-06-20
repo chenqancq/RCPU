@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2017-2022 The Bitcoin Core developers
-# Copyright (c) 2024 The Scash developers
+# Copyright (c) 2024 The rcpu developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test that the wallet resends transactions periodically."""
@@ -28,9 +28,9 @@ class ResendWalletTransactionsTest(BitcoinTestFramework):
 
     def set_test_params(self):
         self.num_nodes = 1
-        # !SCASH
-        self.extra_args = [["-walletrbf=1"]]  # Scash sets default to false, test assumes true
-        # !SCASH END
+        # !rcpu
+        self.extra_args = [["-walletrbf=1"]]  # rcpu sets default to false, test assumes true
+        # !rcpu END
 
     def skip_test_if_missing_module(self):
         self.skip_if_no_wallet()

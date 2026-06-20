@@ -1,5 +1,5 @@
 // Copyright (c) 2017-2022 The Bitcoin Core developers
-// Copyright (c) 2024 The Scash developers
+// Copyright (c) 2024 The rcpu developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -29,9 +29,9 @@
 #include <tuple>
 
 const std::string UNIX_EPOCH_TIME = "UNIX epoch time";
-// !SCASH
-const std::string EXAMPLE_ADDRESS[2] = {"scash1qszrk8tlw87204xl2mhw3d4d4gypz9ytalzk8rq", "scash1qdqh2zcph5nqqlhk2cnrf3lrfs4s4k0j2eczuq6"};
-// !SCASH END
+// !rcpu
+const std::string EXAMPLE_ADDRESS[2] = {"rcpu1qszrk8tlw87204xl2mhw3d4d4gypz9ytalzk8rq", "rcpu1qdqh2zcph5nqqlhk2cnrf3lrfs4s4k0j2eczuq6"};
+// !rcpu END
 
 std::string GetAllOutputTypes()
 {
@@ -157,16 +157,16 @@ std::string ShellQuoteIfNeeded(const std::string& s)
 
 std::string HelpExampleCli(const std::string& methodname, const std::string& args)
 {
-    // !SCASH
-    return "> scash-cli " + methodname + " " + args + "\n";
-    // !SCASH END
+    // !rcpu
+    return "> rcpu-cli " + methodname + " " + args + "\n";
+    // !rcpu END
 }
 
 std::string HelpExampleCliNamed(const std::string& methodname, const RPCArgList& args)
 {
-    // !SCASH
-    std::string result = "> scash-cli -named " + methodname;
-    // !SCASH END
+    // !rcpu
+    std::string result = "> rcpu-cli -named " + methodname;
+    // !rcpu END
     for (const auto& argpair: args) {
         const auto& value = argpair.second.isStr()
                 ? argpair.second.get_str()

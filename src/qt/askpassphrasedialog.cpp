@@ -101,9 +101,9 @@ void AskPassphraseDialog::accept()
             break;
         }
         QMessageBox::StandardButton retval = QMessageBox::question(this, tr("Confirm wallet encryption"),
-                 // !SCASH
-                 tr("Warning: If you encrypt your wallet and lose your passphrase, you will <b>LOSE ALL OF YOUR SCASH</b>!") + "<br><br>" + tr("Are you sure you wish to encrypt your wallet?"),
-                 // !SCASH END
+                 // !rcpu
+                 tr("Warning: If you encrypt your wallet and lose your passphrase, you will <b>LOSE ALL OF YOUR rcpu</b>!") + "<br><br>" + tr("Are you sure you wish to encrypt your wallet?"),
+                 // !rcpu END
                  QMessageBox::Yes|QMessageBox::Cancel,
                  QMessageBox::Cancel);
         if(retval == QMessageBox::Yes)
@@ -111,9 +111,9 @@ void AskPassphraseDialog::accept()
             if(newpass1 == newpass2)
             {
                 QString encryption_reminder = tr("Remember that encrypting your wallet cannot fully protect "
-                // !SCASH
-                "your SCASH from being stolen by malware infecting your computer.");
-                // !SCASH END
+                // !rcpu
+                "your rcpu from being stolen by malware infecting your computer.");
+                // !rcpu END
                 if (m_passphrase_out) {
                     m_passphrase_out->assign(newpass1);
                     QMessageBox::warning(this, tr("Wallet to be encrypted"),
@@ -162,7 +162,7 @@ void AskPassphraseDialog::accept()
                                           tr("The passphrase entered for the wallet decryption is incorrect. "
                                              "It contains a null character (ie - a zero byte). "
                                              "If the passphrase was set with a version of this software prior to 25.0, "
-                                             "please try again with only the characters up to â€” but not including â€” "
+                                             "please try again with only the characters up to â€?but not including â€?"
                                              "the first null character. If this is successful, please set a new "
                                              "passphrase to avoid this issue in the future."));
                 }
@@ -196,7 +196,7 @@ void AskPassphraseDialog::accept()
                                           tr("The old passphrase entered for the wallet decryption is incorrect. "
                                              "It contains a null character (ie - a zero byte). "
                                              "If the passphrase was set with a version of this software prior to 25.0, "
-                                             "please try again with only the characters up to â€” but not including â€” "
+                                             "please try again with only the characters up to â€?but not including â€?"
                                              "the first null character."));
                 }
             }
